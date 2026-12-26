@@ -1,6 +1,7 @@
 import asyncio
 import threading
 import json
+import os
 import re
 import sys
 import traceback
@@ -40,7 +41,7 @@ def get_base_dir():
 BASE_DIR        = get_base_dir()
 API_CONFIG_PATH = BASE_DIR / "config" / "api_keys.json"
 PROMPT_PATH     = BASE_DIR / "core" / "prompt.txt"
-LIVE_MODEL          = "models/gemini-2.5-flash-native-audio-preview-12-2025"
+LIVE_MODEL = os.getenv("SORA_LIVE_MODEL", "gemini-live-1").strip() or "gemini-live-1"
 FORMAT              = pyaudio.paInt16
 CHANNELS            = 1
 SEND_SAMPLE_RATE    = 16000
